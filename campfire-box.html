@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campfire Box — ForgeSync</title>
+  <meta name="description" content="Campfire Box: a pocket-sized ESP32 Wi-Fi hotspot that gives a campsite group chat, a shared pixel board and party games, with no internet, no app and no accounts." />
+
+  <link rel="icon" href="./brand/forgesync-icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#15181C" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./brand/forgesync.css" />
+
+  <style>
+    /* Page layout — Campfire Box write-up */
+
+    .hero .fs-eyebrow { margin-bottom: var(--space-4); }
+
+    /* The two pictures: a phone screen beside the printed case. */
+    .showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-8);
+      align-items: center;
+      max-width: 1100px;
+      margin-inline: auto;
+    }
+    .showcase figure { margin: 0; }
+    .showcase figcaption {
+      margin-top: var(--space-4);
+      font-size: 14px; line-height: 20px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    .phone-frame {
+      max-width: 300px;
+      margin-inline: auto;
+      padding: 10px;
+      background: var(--panel);
+      border-radius: 36px;
+      box-shadow: var(--shadow-md);
+    }
+    .phone-frame img { display: block; width: 100%; height: auto; border-radius: 26px; }
+    .render-frame {
+      background: #F8F8F8; /* the render's own ground */
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .render-frame img { display: block; width: 100%; height: auto; }
+
+    /* Fact cards: left-aligned body text reads better at this length. */
+    .fact-card .fs-card-body { text-align: left; }
+    .fact-figure {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 44px; line-height: 44px; font-weight: 700;
+      color: var(--ember-text);
+      margin-bottom: var(--space-2);
+    }
+
+    /* Build notes: a readable column of short sections. */
+    .notes { max-width: 768px; margin-inline: auto; }
+    .note + .note { margin-top: var(--space-8); }
+    .note h3 {
+      font-family: var(--font-display);
+      font-size: 24px; line-height: 28px; font-weight: 700;
+      color: var(--ink);
+    }
+    .note p { margin-top: var(--space-2); color: var(--ink-muted); }
+    .note code {
+      font-size: 0.9em;
+      padding: 1px 4px;
+      background: var(--surface-sunken);
+      border-radius: var(--radius-sm);
+    }
+    .stack {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: var(--space-2);
+      list-style: none;
+      margin-top: var(--space-12);
+    }
+    .stack li {
+      padding: var(--space-1) var(--space-4);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-size: 14px; line-height: 20px;
+      color: var(--ink-muted);
+    }
+
+    .closing { text-align: center; }
+    .closing .hero-actions { margin-top: var(--space-8); }
+
+    @media (max-width: 767px) {
+      .showcase { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="fs-header">
+    <div class="container fs-header-inner">
+      <a class="fs-header-home" href="https://forgesync.co.nz">
+        <span class="fs-logo fs-logo-on-dark">
+          <img class="fs-mark" src="./brand/forgesync-mark-on-dark.svg" width="32" height="32" alt="" />
+          <span class="fs-wordmark" style="font-size: 24px;"><span class="fs-forge">Forge</span><span class="fs-sync">Sync</span></span>
+        </span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="fs-nav">
+          <li><a class="fs-nav-link" href="https://forgesync.co.nz/#services">Services</a></li>
+          <li><a class="fs-nav-link" href="https://forgesync.co.nz/#about">About</a></li>
+          <li><a class="fs-nav-link" href="./index.html">Projects</a></li>
+          <li><a class="fs-nav-link" href="./work-with-me.html">Work with us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="fs-eyebrow">Hardware project</p>
+        <h1>Campfire Box</h1>
+        <p class="hero-body">
+          A pocket-sized Wi-Fi hotspot that turns a campsite into an offline playground. Kids join its Wi-Fi and get group chat, a shared pixel board and party games, with no internet, no app store, no accounts and no mobile data.
+        </p>
+        <div class="hero-actions">
+          <a class="fs-btn fs-btn-md fs-btn-secondary" href="./index.html">← All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-label="Pictures">
+      <div class="container">
+        <div class="showcase">
+          <figure>
+            <div class="phone-frame">
+              <img src="./images/campfire-box/phone-hub.jpg" width="780" height="1688" alt="The Campfire Box home screen on a phone: tiles for Chat, Pixel board, Draw and Guess, Hot Potato, Tic-Tac-Toe, Snakes and Ladders and Connect-4." />
+            </div>
+            <figcaption>What a phone sees after joining the Wi-Fi</figcaption>
+          </figure>
+          <figure>
+            <div class="render-frame">
+              <img src="./images/campfire-box/enclosure.jpg" width="1200" height="800" alt="A render of the two 3D-printed parts: an open tray that holds the board, and a lid with two grooves for a folded paper card." />
+            </div>
+            <figcaption>The printed case: a tray that straps to a power bank, and a lid that holds a paper tent with the join QR code</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="facts-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="facts-heading">At a Glance</h2>
+          <p>An ESP32 board, a power bank and a 3D-printed case.</p>
+        </div>
+        <div class="card-grid card-grid-4">
+          <div class="fs-card fact-card">
+            <span class="fact-figure">9</span>
+            <h3 class="fs-card-title">Activities</h3>
+            <p class="fs-card-body">Chat, a shared pixel board, Draw &amp; Guess, Hot Potato, Tic-Tac-Toe, Snakes &amp; Ladders, Connect-4, shout-outs, and timers and polls.</p>
+          </div>
+          <div class="fs-card fact-card">
+            <span class="fact-figure">8</span>
+            <h3 class="fs-card-title">Phones at once</h3>
+            <p class="fs-card-body">They join by scanning a QR code on a printed card, which carries the Wi-Fi password so nobody has to type it.</p>
+          </div>
+          <div class="fs-card fact-card">
+            <span class="fact-figure">~2 days</span>
+            <h3 class="fs-card-title">On a power bank</h3>
+            <p class="fs-card-body">The box draws about 130 mA, so an ordinary 10,000 mAh phone power bank keeps it running for about two days.</p>
+          </div>
+          <div class="fs-card fact-card">
+            <span class="fact-figure">0</span>
+            <h3 class="fs-card-title">Bytes to the internet</h3>
+            <p class="fs-card-body">Every message and drawing stays on the board. Kids only pick a display name, and it's forgotten when the box switches off.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="build-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="build-heading">How It's Built</h2>
+          <p>The tricky part isn't the games. It's getting a phone to open them on a network with no internet.</p>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <h3>A sign-in pop-up that opens the games</h3>
+            <p>When a phone joins Wi-Fi it checks for internet by visiting a known address. The box answers every address with its own, so the phone decides the network has a sign-in page and shows one. That page asks for a name. Once it's set, the box gives the "you're online" answer and the pop-up closes on its own.</p>
+          </div>
+          <div class="note">
+            <h3>An address that always reaches the box</h3>
+            <p>A phone that finds no internet on the Wi-Fi may send its name lookups over mobile data instead, where the box can't answer. The box goes by <code>campfire.local</code>, a name phones look up on the Wi-Fi itself (mDNS), so it always resolves to the box.</p>
+          </div>
+          <div class="note">
+            <h3>Live games over WebSockets</h3>
+            <p>Each phone keeps one connection to the box and sends small JSON messages. The game rules live in their own libraries, separate from the radio code, and their unit tests run on a desktop without flashing the board.</p>
+          </div>
+          <div class="note">
+            <h3>A console for the grown-ups</h3>
+            <p>A PIN-protected page lists who's connected and how close they are. From it you can remove a phone, post a notice, or clear the chat. Three wrong PINs lock that phone out for a minute.</p>
+          </div>
+          <div class="note">
+            <h3>A case and cards you make yourself</h3>
+            <p>The enclosure is a parametric OpenSCAD model: measure your board, change the numbers, print. Both parts take about three hours and need no supports. A script generates the printed join cards, and a test reads their QR codes back the way a phone camera would, so the cards always match the box's settings.</p>
+          </div>
+          <div class="note">
+            <h3>Written for parents, not engineers</h3>
+            <p>The build guide goes from a box of parts to kids playing round the fire, and assumes no programming. Ten small "house rules", like how long the Hot Potato fuse burns, are left as short, commented functions, so a parent and child can change one together.</p>
+          </div>
+        </div>
+        <ul class="stack" aria-label="Built with">
+          <li>ESP32</li>
+          <li>C++ / Arduino</li>
+          <li>PlatformIO</li>
+          <li>ESPAsyncWebServer</li>
+          <li>WebSockets</li>
+          <li>LittleFS</li>
+          <li>OpenSCAD</li>
+          <li>Python</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section closing" aria-labelledby="closing-heading">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 id="closing-heading">Have a Device That Needs a Front End?</h2>
+          <p>Firmware, phone-friendly web pages and the documentation that lets someone else build it.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="fs-btn fs-btn-md fs-btn-primary" href="./work-with-me.html">Work with us</a>
+          <a class="fs-btn fs-btn-md fs-btn-secondary" href="./index.html">See all projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="fs-logo fs-logo-on-dark">
+            <img class="fs-mark" src="./brand/forgesync-mark-on-dark.svg" width="30" height="30" alt="" />
+            <span class="fs-wordmark" style="font-size: 22px;"><span class="fs-forge">Forge</span><span class="fs-sync">Sync</span></span>
+          </span>
+          <p class="footer-tagline">Streamlining operations for a brighter future.</p>
+        </div>
+        <nav aria-labelledby="footer-elsewhere">
+          <p class="fs-eyebrow footer-heading" id="footer-elsewhere">Elsewhere</p>
+          <div class="footer-links">
+            <a href="https://forgesync.co.nz">forgesync.co.nz</a>
+            <a href="mailto:contact@forgesync.co.nz">contact@forgesync.co.nz</a>
+          </div>
+        </nav>
+      </div>
+      <p class="footer-legal">© 2025 ForgeSync. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
