@@ -62,6 +62,35 @@
       margin-bottom: var(--space-2);
     }
 
+    /* Activities: grouped as on the phone's home screen. */
+    .activity-group + .activity-group { margin-top: var(--space-12); }
+    .activity-group > h3 {
+      text-align: center;
+      margin-bottom: var(--space-6);
+    }
+    .activity-card { display: flex; flex-direction: column; text-align: left; }
+    .activity-card .fs-card-body { margin-top: var(--space-2); }
+    .activity-card .fs-card-body + .fs-card-body { margin-top: var(--space-4); }
+    .activity-tag {
+      margin-top: var(--space-1);
+      font-size: 14px; line-height: 20px; font-weight: 500;
+      color: var(--ember-text);
+    }
+    .house-rule {
+      margin-top: auto;
+      padding-top: var(--space-4);
+      font-size: 13px; line-height: 18px;
+      color: var(--ink-muted);
+    }
+    /* A hairline above, pinned to the card's foot so the rules line up. */
+    .house-rule::before {
+      content: "";
+      display: block;
+      border-top: 1px solid var(--line);
+      margin-bottom: var(--space-4);
+    }
+    .house-rule strong { color: var(--ink); font-weight: 600; }
+
     /* Build notes: a readable column of short sections. */
     .notes { max-width: 768px; margin-inline: auto; }
     .note + .note { margin-top: var(--space-8); }
@@ -71,7 +100,7 @@
       color: var(--ink);
     }
     .note p { margin-top: var(--space-2); color: var(--ink-muted); }
-    .note code {
+    .note code, .activity-card code {
       font-size: 0.9em;
       padding: 1px 4px;
       background: var(--surface-sunken);
@@ -164,7 +193,7 @@
           <div class="fs-card fact-card">
             <span class="fact-figure">9</span>
             <h3 class="fs-card-title">Activities</h3>
-            <p class="fs-card-body">Chat, a shared pixel board, Draw &amp; Guess, Hot Potato, Tic-Tac-Toe, Snakes &amp; Ladders, Connect-4, shout-outs, and timers and polls.</p>
+            <p class="fs-card-body">Two ways to hang out, five games and two camp tools. Each one is <a href="#activities-heading">described below</a>.</p>
           </div>
           <div class="fs-card fact-card">
             <span class="fact-figure">8</span>
@@ -185,7 +214,96 @@
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="build-heading">
+    <section class="section section-alt" aria-labelledby="activities-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="activities-heading">The Nine Activities</h2>
+          <p>Grouped the way they appear on the phone. Most come with a house rule: a short, commented function a parent and child can change together.</p>
+        </div>
+
+        <div class="activity-group">
+          <h3 class="fs-eyebrow">Hang out</h3>
+          <div class="card-grid card-grid-3">
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Chat</h4>
+              <p class="activity-tag">Group chat for the whole camp</p>
+              <p class="fs-card-body">Everyone at camp in one conversation. The last 100 messages are kept on the board, so they're still there after a power-off.</p>
+              <p class="fs-card-body">Type <code>/roll</code> for dice: <code>/roll d20</code>, <code>/roll 2d6</code>, up to ten at once. The result goes to everyone, so nobody argues about what they rolled.</p>
+              <p class="house-rule"><strong>House rule:</strong> how fast one phone can send messages before it counts as spam.</p>
+            </div>
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Pixel Board</h4>
+              <p class="activity-tag">One picture, painted by everyone</p>
+              <p class="fs-card-body">A shared 32 × 32 canvas with 16 colours. Each person gets one pixel every two seconds, so the fastest thumb can't take over the picture.</p>
+              <p class="fs-card-body">The box records every change and can play the night's artwork back as a time-lapse. The board survives a power-off. Wiping it takes a vote, so one person can't erase everyone's work.</p>
+              <p class="house-rule"><strong>House rule:</strong> how many votes it takes to wipe the board. The default is a majority of the phones looking at it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-group">
+          <h3 class="fs-eyebrow">Games</h3>
+          <div class="card-grid card-grid-3">
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Draw &amp; Guess</h4>
+              <p class="activity-tag">2 or more players</p>
+              <p class="fs-card-body">The drawer picks one of three words and has 80 seconds to draw it. Everyone else races to type the answer. Letters fill in the blanks at the halfway mark and again at three-quarters, to help a struggling table.</p>
+              <p class="fs-card-body">Everyone draws once per game. Words come from a built-in list and don't repeat until it runs out. A phone that joins mid-turn gets the drawing so far.</p>
+              <p class="house-rule"><strong>House rule:</strong> the scoring. Reward the fastest guess, or pay the drawer more when about half the table gets it.</p>
+            </div>
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Hot Potato</h4>
+              <p class="activity-tag">Last one standing</p>
+              <p class="fs-card-body">The potato is on a secret fuse. Whoever's holding it taps a name to pass it on. The phone warns that it's getting warm, then hot, then scorching. When it goes off, whoever's holding it is out.</p>
+              <p class="fs-card-body">Rounds keep going until one player is left. The fuse is random every round, so nobody can count it down.</p>
+              <p class="house-rule"><strong>House rule:</strong> how long the fuse burns, and whether it gets shorter as the game goes on. The default is anywhere from 15 to 40 seconds.</p>
+            </div>
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Tic-Tac-Toe</h4>
+              <p class="activity-tag">With fading pieces</p>
+              <p class="fs-card-body">Each player keeps at most three pieces. Placing a fourth takes away your oldest, and the piece that's about to go fades so you can see it coming.</p>
+              <p class="fs-card-body">The board can never fill up, so there are no draws. Every game ends with a winner.</p>
+              <p class="house-rule"><strong>House rule:</strong> who goes first next game: take turns, let the loser start, or let the winner start.</p>
+            </div>
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Snakes &amp; Ladders</h4>
+              <p class="activity-tag">Up to 6 players</p>
+              <p class="fs-card-body">The classic 100-square board. Everyone plays on their own phone, or you add everyone to one tablet and pass it round the table.</p>
+              <p class="fs-card-body">Tokens walk the board square by square, climbing ladders and sliding down snakes, so the little ones can follow what happened.</p>
+              <p class="house-rule"><strong>House rule:</strong> what happens when a roll goes past 100. Just finish, need the exact roll, or bounce back off the end.</p>
+            </div>
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Connect-4</h4>
+              <p class="activity-tag">Four in a row</p>
+              <p class="fs-card-body">Drop discs into a 7 × 6 grid. Four in a row across, up or diagonally wins. A full board with no four is a draw.</p>
+              <p class="fs-card-body">Connect-4 is a solved game: with perfect play, whoever goes first wins by starting in the middle column. A house rule can even that out.</p>
+              <p class="house-rule"><strong>House rule:</strong> which columns you're allowed to drop into, such as "no middle opening". The page greys out any column the rule forbids.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-group">
+          <h3 class="fs-eyebrow">Camp tools</h3>
+          <div class="card-grid card-grid-3">
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Shout-out</h4>
+              <p class="activity-tag">"Dinner's ready!"</p>
+              <p class="fs-card-body">Type a message and it pops up with a beep on every phone with a Campfire page open, and buzzes on Android.</p>
+              <p class="fs-card-body">It doubles as find-my-phone. Pick a name, and that phone beeps, flashes and buzzes until someone taps <em>Got it</em>.</p>
+            </div>
+            <div class="fs-card activity-card">
+              <h4 class="fs-card-title">Timers &amp; Polls</h4>
+              <p class="activity-tag">For the whole camp at once</p>
+              <p class="fs-card-body">Up to eight shared countdowns, like "Marshmallows, 3 minutes", that anyone can extend or cancel. When one runs out, every phone gets an alert.</p>
+              <p class="fs-card-body">Quick polls with up to six answers ("Pancakes or waffles?"). Vote again to change your mind. Timers and polls are for tonight only and aren't saved.</p>
+              <p class="house-rule"><strong>House rule:</strong> when a poll closes by itself: once everyone has voted, once the result can't change, or after a time limit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="build-heading">
       <div class="container">
         <div class="section-head">
           <h2 id="build-heading">How It's Built</h2>
@@ -230,7 +348,7 @@
       </div>
     </section>
 
-    <section class="section closing" aria-labelledby="closing-heading">
+    <section class="section section-alt closing" aria-labelledby="closing-heading">
       <div class="container">
         <div class="section-head" style="margin-bottom: 0;">
           <h2 id="closing-heading">Have a Device That Needs a Front End?</h2>
