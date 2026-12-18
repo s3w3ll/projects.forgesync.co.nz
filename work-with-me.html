@@ -39,23 +39,6 @@
     }
     .proof-card:hover .proof-link { text-decoration: underline; }
 
-    /* A card with a second link (Campfire Box). The title link's ::after
-       covers the whole card; the extra link is lifted above that layer. */
-    .has-two-links { position: relative; }
-    .card-main-link { color: inherit; text-decoration: none; }
-    .card-main-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-    .card-main-link:focus-visible { box-shadow: none; }
-    .has-two-links:has(.card-main-link:focus-visible) { box-shadow: var(--shadow-focus); transition: none; }
-    .proof-links {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-4);
-      margin-top: var(--space-4);
-    }
-    .proof-links .proof-link { margin-top: 0; }
-    .proof-link-extra { position: relative; z-index: 1; text-decoration: none; }
-    .has-two-links:hover .proof-link-extra { text-decoration: none; }
-    .has-two-links .proof-link-extra:hover { text-decoration: underline; }
-    .has-two-links:has(.proof-link-extra:hover) .proof-link:not(.proof-link-extra) { text-decoration: none; }
-
     /* Contact */
     .contact-grid {
       display: grid;
@@ -213,15 +196,15 @@
             <span class="proof-link">netball.forgesync.co.nz ↗</span>
           </a>
 
-          <!-- Two destinations, so this card can't be one <a>: the title link
-               stretches over the card, the GitHub link sits above it. -->
-          <article class="fs-card fs-card-interactive proof-card has-two-links">
+          <!-- Two destinations, so this card can't be one <a>: see the
+               two-link card in brand/forgesync.css. -->
+          <article class="fs-card fs-card-interactive proof-card card-two-links">
             <img class="proof-icon" src="./brand/product-campfirebox.svg" width="64" height="64" alt="" />
             <h3 class="fs-card-title"><a class="card-main-link" href="./campfire-box.html">Campfire Box</a></h3>
             <p class="fs-card-body">A pocket-sized ESP32 Wi-Fi hotspot for camping trips. Group chat, a shared pixel board and party games on kids' phones, with no internet.</p>
-            <div class="proof-links">
+            <div class="card-links">
               <span class="proof-link" aria-hidden="true">Read how it's built →</span>
-              <a class="proof-link proof-link-extra" href="https://github.com/s3w3ll/CampfireBox" target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a>
+              <a class="proof-link card-link-extra" href="https://github.com/s3w3ll/CampfireBox" target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a>
             </div>
           </article>
 

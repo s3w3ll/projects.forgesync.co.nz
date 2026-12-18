@@ -15,6 +15,7 @@
      --line-strong         a card edge that clears 3:1 for cards that are links
      --shadow-focus-panel  a focus ring whose gap matches a `panel` ground
      the current-page bar  drawn with ::after, not box-shadow
+     the two-link card     a link card with a second, separate link
    ========================================================================== */
 
 :root {
@@ -192,6 +193,37 @@ body {
   .card-grid-3 > * { flex-basis: calc((100% - 2 * var(--space-8)) / 3); }
   .card-grid-4 > * { flex-basis: calc((100% - 3 * var(--space-8)) / 4); }
 }
+
+/* A link card with a second, separate link. A link can't sit inside another
+   link, so the card is an <article class="fs-card fs-card-interactive
+   card-two-links">: its title holds .card-main-link, whose ::after stretches
+   over the whole card, and .card-link-extra (inside .card-links) is lifted
+   above that layer so it takes its own clicks.
+     <h3 class="fs-card-title"><a class="card-main-link" href="…">Title</a></h3>
+     <div class="card-links">
+       <span aria-hidden="true">Read more →</span>
+       <a class="card-link-extra" href="…">Other link ↗</a>
+     </div>
+   Pages style the link text themselves and load after this file, so the
+   hover rules here carry extra classes to outrank a page's
+   `.card:hover .link { underline }`. */
+.card-two-links { position: relative; }
+.card-main-link { color: inherit; text-decoration: none; }
+.card-main-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+/* The ring belongs on the card the stretched link covers, not on the title. */
+.card-main-link:focus-visible { box-shadow: none; }
+.card-two-links:has(.card-main-link:focus-visible) { box-shadow: var(--shadow-focus); transition: none; }
+.card-links {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-4);
+  margin-top: var(--space-4);
+}
+.card-two-links .card-links > * { margin-top: 0; }
+.card-link-extra { position: relative; z-index: 1; text-decoration: none; }
+/* Hovering the card underlines only the main link's text; hovering the
+   extra link underlines only that. */
+.card-two-links:hover .card-links .card-link-extra { text-decoration: none; }
+.card-two-links .card-links .card-link-extra:hover { text-decoration: underline; }
+.card-two-links:has(.card-link-extra:hover) .card-links > :not(.card-link-extra) { text-decoration: none; }
 
 /* ==========================================================================
    SiteHeader
